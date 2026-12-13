@@ -11,9 +11,10 @@ import (
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
-	Use:   "cambiord",
-	Short: "A exchange currency calculator.",
-	Long:  `A exchange currency calculator based on Banreservas exchange rates.`,
+	Use:     "cambiord",
+	Short:   "A exchange currency calculator.",
+	Long:    `A exchange currency calculator based on Banreservas exchange rates.`,
+	Version: "0.1.0",
 	// Uncomment the following line if your bare application
 	// has an action associated with it:
 	// Run: func(cmd *cobra.Command, args []string) {
