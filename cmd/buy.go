@@ -26,13 +26,9 @@ func newBuyCommand() *cobra.Command {
 		"USD": "US",
 		"EUR": "EU",
 	}
-	var signMap = map[string]string{
-		"US": "$",
-		"EU": "€",
-	}
 	buyCmd := &cobra.Command{
 		Use:   "buy <amount>",
-		Short: "Returns how much currency you can get for your DOPs.",
+		Short: "Returns how much DOPs do you need to buy n currency.",
 		Long:  ``,
 		Args:  cobra.ExactArgs(1),
 		PreRunE: func(cmd *cobra.Command, args []string) error {
@@ -52,9 +48,9 @@ func newBuyCommand() *cobra.Command {
 
 			cost := pkg.Buy(currencyMap[currency])
 			if round {
-				p.Printf("%s%v\n", signMap[currencyMap[currency]], number.Decimal(math.Floor(amount/cost)))
+				p.Printf("RD$%v\n", number.Decimal(math.Floor(amount*cost)))
 			} else {
-				p.Printf("%s%v\n", signMap[currencyMap[currency]], number.Decimal(amount/cost))
+				p.Printf("RD$%v\n", number.Decimal(amount*cost))
 			}
 			return nil
 		},
