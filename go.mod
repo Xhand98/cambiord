@@ -1,4 +1,4 @@
-module cambiord
+module github.com/Xhand98/cambiord
 
 go 1.26.11
 

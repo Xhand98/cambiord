@@ -4,11 +4,12 @@ Copyright © 2026 NAME HERE <EMAIL ADDRESS>
 package cmd
 
 import (
-	"cambiord/pkg"
 	"fmt"
 	"math"
 	"strconv"
 	"strings"
+
+	"github.com/Xhand98/cambiord/pkg"
 
 	"github.com/spf13/cobra"
 	"golang.org/x/text/language"

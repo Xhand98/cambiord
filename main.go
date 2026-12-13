@@ -1,10 +1,9 @@
 /*
 Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-
 */
 package main
 
-import "cambiord/cmd"
+import "github.com/Xhand98/cambiord/cmd"
 
 func main() {
 	cmd.Execute()

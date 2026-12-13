@@ -4,11 +4,12 @@ Copyright © 2026 NAME HERE <EMAIL ADDRESS>
 package cmd
 
 import (
-	"cambiord/pkg"
 	"fmt"
 	"math"
 	"strconv"
 	"strings"
+
+	"github.com/Xhand98/cambiord/pkg"
 
 	"github.com/spf13/cobra"
 	"golang.org/x/text/language"
@@ -20,6 +21,7 @@ func newBuyCommand() *cobra.Command {
 	var currency string
 	var round bool
 	var amount float64
+	var err error
 	var currencyMap = map[string]string{
 		"USD": "US",
 		"EUR": "EU",
@@ -38,7 +40,7 @@ func newBuyCommand() *cobra.Command {
 			if currency != "USD" && currency != "EUR" {
 				return fmt.Errorf("Unsupported currency: %s", currency)
 			}
-			amount, err := strconv.ParseFloat(args[0], 64)
+			amount, err = strconv.ParseFloat(args[0], 64)
 			if err != nil || math.IsNaN(amount) || math.IsInf(amount, 0) || amount <= 0 {
 				return fmt.Errorf("Amount must be a positive number")
 			}
@@ -49,7 +51,6 @@ func newBuyCommand() *cobra.Command {
 			p := message.NewPrinter(language.LatinAmericanSpanish)
 
 			cost := pkg.Buy(currencyMap[currency])
-
 			if round {
 				p.Printf("%s%v\n", signMap[currencyMap[currency]], number.Decimal(math.Floor(amount/cost)))
 			} else {
